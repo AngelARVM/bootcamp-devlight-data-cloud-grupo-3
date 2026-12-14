@@ -1,1 +1,23 @@
-.env*
+# Credenciales locales
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+crash.log
+crash.*.log
+
+# Datos locales de ingesta
+/ingestion/data/*
+!/ingestion/data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

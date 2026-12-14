@@ -1,0 +1,33 @@
+services:
+  terraform:
+    image: hashicorp/terraform:1.14.8
+    working_dir: /workspace
+    user: "${TF_UID:-1000}:${TF_GID:-1000}"
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["exec tail -f /dev/null"]
+    environment:
+      HOME: /tmp
+      AWS_PROFILE: "${AWS_PROFILE:-}"
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+      AWS_SESSION_TOKEN: "${AWS_SESSION_TOKEN:-}"
+      AWS_REGION: "${AWS_REGION:-}"
+      AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-}"
+    volumes:
+      - workspace:/workspace
+      - aws_config:/tmp/.aws:ro
+
+volumes:
+  workspace:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: "${PWD}"
+
+  aws_config:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: "${AWS_CONFIG_DIR:-${PWD}}"
