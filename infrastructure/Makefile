@@ -10,4 +10,4 @@ down:
 	docker compose down
 
 shell: up
-	docker compose exec terraform /bin/sh
+	docker compose exec terraform /bin/sh -c 'printf "%s\n" "alias tf=terraform" > /tmp/terraform-shell.rc && ENV=/tmp/terraform-shell.rc exec /bin/sh -i'

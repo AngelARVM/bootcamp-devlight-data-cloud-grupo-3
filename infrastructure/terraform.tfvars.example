@@ -1,0 +1,3 @@
+aws_region   = "us-east-2"
+project_name = "gas-tp"
+vpc_cidr     = "10.40.0.0/16"
