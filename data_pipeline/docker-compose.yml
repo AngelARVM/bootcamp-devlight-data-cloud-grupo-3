@@ -1,3 +1,5 @@
+name: ingestion
+
 services:
   loader:
     build:

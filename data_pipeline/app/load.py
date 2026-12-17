@@ -34,7 +34,7 @@ GRT_DIMENSIONS = ("Transportista", "Cuenca", "Gasoducto")
 GEGU_DIMENSIONS = ("Provincia", "Distribuidor", "ciiu_clasif")
 
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
-SCHEMA_FILE = Path(__file__).resolve().parent / "modules" / "schema.sql"
+SCHEMA_FILE = Path(__file__).resolve().parent / "schemas" / "schema.sql"
 
 DISTRIBUIDORAS_GLOSARIO = {
     "ban": "Naturgy Ban S.A.",
