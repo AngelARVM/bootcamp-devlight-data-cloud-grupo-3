@@ -13,7 +13,12 @@ services:
       PGUSER: loader
       PGPASSWORD: "${POSTGRES_PASSWORD}"
     volumes:
-      - ingestion_data:/data:ro
+      - type: bind
+        source: ./data
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
 
   db:
     image: postgres:19
@@ -30,11 +35,4 @@ services:
       retries: 12
 
 volumes:
-  ingestion_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: "${INGESTION_DATA_DIR:-${PWD}/data}"
-
   postgres_data:
