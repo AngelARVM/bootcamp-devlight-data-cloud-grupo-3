@@ -13,6 +13,7 @@ services:
       AWS_SESSION_TOKEN: "${AWS_SESSION_TOKEN:-}"
       AWS_REGION: "${AWS_REGION:-}"
       AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-}"
+      TF_VAR_rds_password: "${TF_VAR_rds_password}"
     volumes:
       - workspace:/workspace
       - aws_config:/tmp/.aws:ro
