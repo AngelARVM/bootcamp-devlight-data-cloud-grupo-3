@@ -1,0 +1,35 @@
+name: gas-app
+
+services:
+  metabase:
+    image: metabase/metabase:v0.64.12
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: db
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: metabase_app
+      MB_DB_USER: metabase
+      MB_DB_PASS: "${POSTGRES_PASSWORD}"
+      MB_ENABLE_PUBLIC_SHARING: "false"
+
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: metabase_app
+      POSTGRES_USER: metabase
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres_data:
