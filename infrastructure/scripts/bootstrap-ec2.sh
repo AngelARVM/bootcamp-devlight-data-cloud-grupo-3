@@ -1,8 +1,23 @@
 #!/bin/bash
 set -euo pipefail
 
-dnf install -y docker awscli-2
+dnf install -y docker awscli-2 make git
 systemctl enable --now docker
+
+install -d -m 755 /usr/local/lib/docker/cli-plugins
+curl -fsSL --retry 3 --connect-timeout 10 \
+  https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose
+
+docker compose version
+make --version
+
+git clone --depth 1 --filter=blob:none --sparse --branch main \
+  https://github.com/AngelARVM/bootcamp-devlight-data-cloud-grupo-3.git \
+  /opt/gas-tp
+
+git -C /opt/gas-tp sparse-checkout set app
 
 install -d -m 755 /var/www/gas-tp
 printf 'gas-tp-ok\n' > /var/www/gas-tp/healthz
@@ -51,3 +66,11 @@ cat > "$work/enable-rds-health.sh" <<'INSTALL_HEALTH'
 ${install_rds_health}
 INSTALL_HEALTH
 bash "$work/enable-rds-health.sh" "$work/health-password" "$work/rds-ca.pem"
+
+(
+  cd /opt/gas-tp/app
+  export RDS_HOST='${rds_host}'
+  export AWS_REGION='${aws_region}'
+  export RDS_PASSWORD_PARAM='${rds_password_parameter}'
+  make load-rds
+)
