@@ -5,7 +5,7 @@ data "aws_ssm_parameter" "al2023" {
 
 resource "aws_instance" "app" {
   ami                         = data.aws_ssm_parameter.al2023.insecure_value
-  instance_type               = "t3.micro"
+  instance_type               = "t3.small"
   subnet_id                   = aws_subnet.public.id
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.ec2.id]

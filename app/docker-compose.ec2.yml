@@ -7,6 +7,7 @@ services:
     environment:
       MB_DB_FILE: /metabase-data/metabase.db
       MB_ENABLE_PUBLIC_SHARING: "false"
+      JAVA_OPTS: "-Xmx1g"
     volumes:
       - metabase_data:/metabase-data
 
