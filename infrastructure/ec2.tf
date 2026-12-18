@@ -52,3 +52,24 @@ resource "aws_instance" "app" {
     aws_vpc_security_group_ingress_rule.rds_from_ec2,
   ]
 }
+
+resource "aws_eip" "app" {
+  domain   = "vpc"
+  instance = aws_instance.app.id
+
+  tags = {
+    Name = "${var.project_name}-ec2"
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "ec2_https" {
+  security_group_id = aws_security_group.ec2.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+}
+
+output "metabase_url" {
+  value = "https://gas.${aws_eip.app.public_ip}.sslip.io"
+}
